@@ -4,6 +4,7 @@
 - Be terse. One sentence per update while working.
 - No trailing summaries of what was just done — the diff speaks for itself.
 - For exploratory questions, give a recommendation and the main tradeoff in 2-3 sentences. Don't implement until confirmed.
+- Anything sent under my name (Slack, email, Teams, PR/Jira comments, announcements): load the `mike-voice` skill before drafting.
 
 ## Code
 - No comments unless the why is non-obvious.

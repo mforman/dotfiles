@@ -3,6 +3,7 @@ README.md
 {{ if .isPersonal }}
 .config/zsh/expana-db.sh
 run_once_before_decrypt-age-key.sh
+.claude/skills/mike-voice
 {{ end }}
 .config/nvim/nvim-pack-lock.json
 .config/herdr/*
