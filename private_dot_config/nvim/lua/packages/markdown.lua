@@ -9,12 +9,11 @@ return {
     if vim.fn.isdirectory(vim.fn.expand '~/obsidian') == 1 then
       require('obsidian').setup {
         ui = { enable = false },
-        workspaces = {
-          {
-            name = 'obsidian',
-            path = '~/obsidian',
-          },
-        },
+        workspaces = vim
+          .iter(vim.fs.dir(vim.fn.expand '~/obsidian'))
+          :filter(function(name, type) return type == 'directory' and vim.uv.fs_stat(vim.fn.expand('~/obsidian/' .. name .. '/.obsidian')) end)
+          :map(function(name) return { name = name, path = '~/obsidian/' .. name } end)
+          :totable(),
         notes_subdir = 'Areas/Fleeting Notes',
         daily_notes = {
           folder = 'Journal/Weekly',
