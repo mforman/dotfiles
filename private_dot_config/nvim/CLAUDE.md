@@ -6,21 +6,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A modular Neovim configuration using the native `vim.pack` plugin manager (not lazy.nvim). Targets Neovim 0.12+ (uses `vim.pack.add`, `vim.lsp.config`, `vim.lsp.enable`, and built-in completion via `vim.lsp.completion.enable`).
 
-## Architecture
-
-- **`init.lua`** — Minimal entry point: `require 'core'` then `require 'packages'`.
-- **`lua/core/`** — Editor settings with no plugin dependencies.
-  - `init.lua` — requires the four submodules below.
-  - `options.lua` — leader key, `vim.g`/`vim.opt` settings, env vars (PSQLRC, python3_host_prog).
-  - `keymaps.lua` — basic keymaps (window navigation, clipboard, scroll centering).
-  - `autocmds.lua` — highlight-on-yank autocommand.
-  - `filetypes.lua` — custom filetype patterns (Helm, docker-compose).
-  - `util.lua` — `gh(x)` helper that expands short `user/repo` strings to full GitHub URLs.
-- **`lua/packages/`** — One file per feature group; the loader (`init.lua`) wires everything together.
-  - `init.lua` — auto-scans `lua/packages/*.lua`, collects `{ plugins, setup, priority? }` specs, calls `vim.pack.add` once with all plugins, then runs each `setup` in priority order.
-  - Feature files: `ai`, `colorscheme`, `database`, `deps`, `editor`, `formatting`, `git`, `lsp`, `markdown`, `repl`, `telescope`, `treesitter`, `ui`.
-- **`after/ftplugin/`** — Filetype-specific overrides (e.g., `markdown.lua` enables spell check and wrap).
-
 ## Key Design Decisions
 
 - **Plugin management**: Uses `vim.pack.add()` (native Neovim 0.12 pack API), not lazy.nvim. All plugin specs are collected into one `vim.pack.add(all)` call. After first install of telescope-fzf-native, run `make` in its pack directory.
@@ -32,7 +17,3 @@ A modular Neovim configuration using the native `vim.pack` plugin manager (not l
 - **Python**: Uses pyenv virtualenv named `neovim` for `python3_host_prog` (set in `lua/core/options.lua`).
 - **Custom filetypes**: Helm and docker-compose detection in `lua/core/filetypes.lua`.
 - **TypeScript/JavaScript**: Uses vtsls LSP server (in `servers` table in `lsp.lua`).
-
-## Formatting
-
-Lua files in this repo use 2-space indentation (spaces, not tabs). Stylua is configured with `--indent-type Spaces --indent-width 2`.

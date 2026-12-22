@@ -1,4 +1,5 @@
 README.md
+CLAUDE.md
 
 {{ if .isPersonal }}
 .config/zsh/expana-db.sh
