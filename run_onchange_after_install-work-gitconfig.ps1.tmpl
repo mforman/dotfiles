@@ -1,0 +1,12 @@
+{{ if and (eq .chezmoi.os "windows") .workDir .workEmail -}}
+# Windows twin of run_onchange_install-work-gitconfig.sh.tmpl.
+$ErrorActionPreference = 'Stop'
+
+$workDir = Join-Path $HOME '{{ .workDir }}'
+New-Item -ItemType Directory -Force $workDir | Out-Null
+Set-Content -Path (Join-Path $workDir '.gitconfig') -Value @'
+# Managed by chezmoi — edits will be overwritten on the next apply.
+[user]
+	email = {{ .workEmail }}
+'@
+{{ end -}}

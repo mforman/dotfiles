@@ -2,8 +2,10 @@
 node = "26.1.0"
 python = "3.13.2"
 pnpm = "latest"
+{{- if ne .chezmoi.os "windows" }}
 herdr = "latest"
 worktrunk = "latest"
+{{- end }}
 {{- if not .isPersonal }}
 "npm:mongosh" = "latest"
 {{- end }}

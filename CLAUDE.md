@@ -46,13 +46,15 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 ### Package Managers: mise vs brew
 - **mise** (`private_dot_config/mise/config.toml.tmpl`): language runtimes and their package managers (node, python, pnpm), plus CLIs that are missing or lag in brew/apt (herdr, worktrunk). mise itself comes from the official installer, never brew.
 - **brew** (`Brewfile.tmpl`): everything else on macOS — casks, fonts, and system/C-library tools. Avoid formulae that pull in brew's node/python; install npm/pip CLIs via mise (`npm:<pkg>`, `pipx:<pkg>`) instead.
+- **winget** (`winget.json`): everything on Windows except runtimes; the install script loops over its package IDs. herdr and worktrunk are left out of mise on Windows.
 - **Mason** (nvim): LSPs and formatters used only by nvim (e.g. stylua, prettierd) — don't duplicate them in the Brewfile.
 
 ### OS-Specific Handling
 `.chezmoiignore` gates by OS:
 - macOS only: `Brewfile`, `run_onchange_brewfile-install.sh.tmpl`, `private_dot_config/karabiner/`
 - Linux only: `run_onchange_install-packages.sh.tmpl`, `.bash_profile`, `.bashrc`
-- Windows: excluded from shells, neovim, most terminal configs
+- Windows only: `winget.json`, `*.ps1.tmpl` scripts (guarded by a template `if`)
+- Windows: excluded from zsh/bash, neovim, Claude Code hooks/statusline; `.sh` scripts must render empty there because chezmoi cannot run them
 
 ### Key Managed Configurations
 
@@ -62,6 +64,7 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 | `dot_shellenv.tmpl` | `~/.shellenv` | Exports-only env file (PATH + XDG redirects: `AZURE_CONFIG_DIR`, `DOCKER_CONFIG`, `CARGO_HOME`, `NPM_CONFIG_CACHE`, etc.). Safe in non-interactive shells. Sourced by `~/.zshenv` (zsh) and `~/.bashrc`/`~/.bash_profile` (bash on Linux). **No `tput`, subshells, or anything requiring a TTY** — those belong in `.zshrc`. |
 | `private_dot_config/zsh/dot_zshrc.tmpl` | `~/.config/zsh/.zshrc` | Primary shell; vi-mode, fzf, zoxide, mise activation; inline functions (`cls`, `dotcheck`, `cm_add_vim`, `cm_add_nvim`) |
 | `private_dot_config/zsh/dot_zsh_aliases` | `~/.config/zsh/.zsh_aliases` | Global aliases (`alias -g`) — intentional; keeps history portable |
+| `private_dot_config/powershell/profile.ps1` | `~/.config/powershell/profile.ps1` | PowerShell 7 profile; native path on macOS/Linux, loaded from `$PROFILE` on Windows (Documents may be in OneDrive) |
 | `private_dot_config/git/config.tmpl` | `~/.config/git/config` | SSH signing, conditional include for work dir, difftastic difftool |
 | `private_dot_config/git/ignore` | `~/.config/git/ignore` | Global gitignore |
 | `private_dot_config/mise/config.toml.tmpl` | `~/.config/mise/config.toml` | Global runtime pins (node, python) |

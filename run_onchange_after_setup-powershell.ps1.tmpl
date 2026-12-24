@@ -1,0 +1,14 @@
+{{ if eq .chezmoi.os "windows" -}}
+# $PROFILE follows Documents, which OneDrive may redirect, so chezmoi can't manage
+# it as a fixed path. Add a loader there instead, keeping anything already in it.
+$ErrorActionPreference = 'Stop'
+
+$target = $PROFILE.CurrentUserAllHosts
+$loader = 'if (Test-Path "$HOME/.config/powershell/profile.ps1") { . "$HOME/.config/powershell/profile.ps1" }'
+
+if ((Test-Path $target) -and (Select-String -Path $target -SimpleMatch $loader -Quiet)) { exit 0 }
+
+New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+Add-Content -Path $target -Value "`n$loader"
+Write-Host "Added dotfiles loader to $target"
+{{ end -}}
