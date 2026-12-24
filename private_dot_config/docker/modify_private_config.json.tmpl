@@ -1,0 +1,21 @@
+#!/bin/bash
+# chezmoi modify_ script. Receives the current config.json on stdin.
+# Forces the keys below; passes through what docker writes at runtime (auths, credsStore, …).
+
+managed=$(cat <<'JSON'
+{
+{{- if eq .chezmoi.os "darwin" }}
+  "currentContext": "colima",
+  "cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]
+{{- else }}
+  "currentContext": "default"
+{{- end }}
+}
+JSON
+)
+
+current=$(cat)
+[ -z "$current" ] && current='{}'
+
+# -j: docker writes this file without a trailing newline
+jq -j --tab --argjson mgd "$managed" '. + $mgd' <<<"$current"

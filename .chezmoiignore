@@ -1,4 +1,5 @@
 README.md
+CLAUDE.md
 
 {{ if .isPersonal }}
 .config/zsh/expana-db.sh
@@ -34,6 +35,7 @@ winget.json
 .claude/settings.json
 .claude/skills/mike-voice
 .claude/statusline.sh
+.config/docker/config.json
 .shellenv
 .config/fish
 .config/zsh
