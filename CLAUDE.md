@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/). Targets macOS primarily, with partial Linux/WSL support. Windows is excluded from most configs via `.chezmoiignore`.
+Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/). Targets macOS primarily, with partial Linux/WSL support and a smaller native Windows setup (PowerShell 7, winget).
 
 ## Repository Architecture
 
@@ -24,7 +24,12 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 ### Package Managers: mise vs brew
 - **mise** (`private_dot_config/mise/config.toml.tmpl`): language runtimes and their package managers (node, python, pnpm), plus CLIs that are missing or lag in brew/apt (herdr, worktrunk). mise itself comes from the official installer, never brew.
 - **brew** (`Brewfile.tmpl`): everything else on macOS — casks, fonts, and system/C-library tools. Avoid formulae that pull in brew's node/python; install npm/pip CLIs via mise (`npm:<pkg>`, `pipx:<pkg>`) instead.
+- **winget** (`winget.json`): everything on Windows except runtimes; the install script loops over its package IDs. herdr and worktrunk are left out of mise on Windows.
 - **Mason** (nvim): LSPs and formatters used only by nvim (e.g. stylua, prettierd) — don't duplicate them in the Brewfile.
+
+### Windows
+- chezmoi can't run bash there: `run_*.sh.tmpl` scripts must render empty on Windows, and bash `modify_` targets must be listed in the Windows block of `.chezmoiignore`. Windows scripts are `*.ps1.tmpl`.
+- `run_onchange_after_setup-powershell.ps1.tmpl` sets `XDG_CONFIG_HOME` as a user variable so nvim reads `~/.config/nvim`.
 
 ### Key Managed Configurations
 
@@ -33,6 +38,7 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 | `dot_shellenv.tmpl` | `~/.shellenv` | Exports-only env file (PATH + XDG redirects: `AZURE_CONFIG_DIR`, `DOCKER_CONFIG`, `CARGO_HOME`, `NPM_CONFIG_CACHE`, etc.). Safe in non-interactive shells. Sourced by `~/.zshenv` (zsh) and `~/.bashrc`/`~/.bash_profile` (bash on Linux). **No `tput`, subshells, or anything requiring a TTY** — those belong in `.zshrc`. |
 | `private_dot_config/zsh/dot_zshrc.tmpl` | `~/.config/zsh/.zshrc` | Primary shell; vi-mode, fzf, zoxide, mise activation; inline functions (`cls`, `dotcheck`, `cm_add_vim`, `cm_add_nvim`) |
 | `private_dot_config/zsh/dot_zsh_aliases` | `~/.config/zsh/.zsh_aliases` | Global aliases (`alias -g`) — intentional; keeps history portable |
+| `private_dot_config/powershell/profile.ps1` | `~/.config/powershell/profile.ps1` | PowerShell 7 profile; native path on macOS/Linux, loaded from `$PROFILE` on Windows (Documents may be in OneDrive) |
 | `private_dot_config/git/config.tmpl` | `~/.config/git/config` | SSH signing, conditional include for work dir, difftastic difftool |
 | `private_dot_config/nvim/` | `~/.config/nvim/` | Modular `init.lua` → `lua/core/` (options, keymaps, autocmds) + `lua/packages/` (one file per feature), native `vim.pack` (Neovim 0.12+), built-in LSP/completion. Has its own `CLAUDE.md`. |
 | `private_dot_config/herdr/config.toml` | `~/.config/herdr/config.toml` | herdr multiplexer (installed via mise); rest of `~/.config/herdr/` is ignored |

@@ -31,10 +31,13 @@ winget.json
 {{ if eq .chezmoi.os "windows" }}
 .azure
 .bash*
+.claude/hooks
 .claude/settings.json
+.claude/skills/mike-voice
+.claude/statusline.sh
+.config/docker/config.json
 .shellenv
 .config/fish
-.config/nvim
 .config/zsh
 .nvm
 .p10*

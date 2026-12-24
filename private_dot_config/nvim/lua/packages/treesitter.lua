@@ -5,6 +5,11 @@ return {
     { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' },
   },
   setup = function()
+    -- tree-sitter build looks for MSVC on Windows unless told otherwise
+    if vim.fn.has 'win32' == 1 and not vim.env.CC then
+      vim.env.CC = 'gcc'
+    end
+
     require('nvim-treesitter').setup {}
 
     require('nvim-treesitter').install {

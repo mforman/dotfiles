@@ -2,26 +2,51 @@
 
 The files that turn a fresh machine into a terminal I actually want to look at. Managed with [chezmoi](https://www.chezmoi.io/).
 
-macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bootstraps the full environment on either. Windows gets the door politely closed on most configs.
+macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bootstraps the full environment on either. Native Windows gets a smaller PowerShell 7 setup with the same Neovim config.
 
 ## 🗺 The tour
 
 | Area            | Tool                                                                                                |
 | --------------- | --------------------------------------------------------------------------------------------------- |
 | Shell           | zsh (vi-mode, autosuggestions, fzf, zoxide); bash on Linux only                                    |
+| Shell (Windows) | PowerShell 7 (vi-mode, history predictions, fzf Ctrl+R, zoxide)                                     |
 | Prompt          | [starship](https://starship.rs/)                                                                    |
 | Terminal        | [wezterm](https://wezfurlong.org/wezterm/) (macOS + Windows host for WSL)                          |
 | Multiplexer     | [herdr](https://github.com/herdrdev/herdr) — installed via mise, Claude Code agent-state hook   |
 | Editor          | Neovim — single-file `init.lua`, native `vim.pack`, built-in LSP/completion (needs Neovim 0.12+)    |
 | VCS             | git with SSH signing and a work/personal email split via `includeIf`                                |
 | Runtimes        | [mise](https://mise.jdx.dev/) — manages Node and Python (replaces nvm + pyenv)                     |
-| Packages        | Homebrew on macOS †, apt on Linux                                                                   |
+| Packages        | Homebrew on macOS †, apt on Linux, winget on Windows                                                |
 | Keyboard        | karabiner-elements † |
 | Odds and ends   | direnv, fzf, zoxide, ripgrep, libpq, lazygit, lazydocker, PowerShell (Linux)                       |
 
 † macOS only
 
 Everything wears Catppuccin Macchiato.
+
+## 🪟 Windows bootstrap (PowerShell, no WSL needed)
+
+```powershell
+# 1. In the built-in Windows PowerShell
+winget install Microsoft.PowerShell Git.Git twpayne.chezmoi
+```
+
+Close that window and open **PowerShell 7** from the Start menu:
+
+```powershell
+# 2. Fetch the repo and answer the prompts, then look before applying
+chezmoi init mforman
+chezmoi diff
+chezmoi apply
+```
+
+Packages come from `winget.json`; expect several admin (UAC) prompts. Open a new PowerShell 7 window afterwards and run `chezmoi apply` once more, so the git config picks up `gh` and 1Password, which weren't installed the first time.
+
+Commits are signed, so git needs `~/.ssh/<sshSignKey>.pub`. Turn on the SSH agent in 1Password (Settings > Developer) and save the public key there; if the private key is also in `~/.ssh`, git signs with that file instead.
+
+The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it.
+
+Neovim uses the same `~/.config/nvim` as elsewhere, because the setup script sets `XDG_CONFIG_HOME` for your Windows user. `gh` moves its config there too, so it may ask you to log in again. gcc (WinLibs) and the tree-sitter CLI are installed to build syntax parsers.
 
 ## 🪟 WSL bootstrap
 
@@ -98,7 +123,9 @@ First apply is the slow one. It also runs:
 
 - `run_onchange_brewfile-install.sh.tmpl` — `brew bundle` against `Brewfile.tmpl` (macOS)
 - `run_onchange_install-packages.sh.tmpl` — apt install + mise install (Linux)
-- `run_onchange_install-work-gitconfig.sh.tmpl` — writes `~/<workDir>/.gitconfig` on work machines
+- `run_onchange_after_install-packages.ps1.tmpl` — winget + mise install (Windows)
+- `run_onchange_after_setup-powershell.ps1.tmpl` — hooks the profile into `$PROFILE` (Windows)
+- `run_onchange_install-work-gitconfig.sh.tmpl` (`.ps1` on Windows) — writes `~/<workDir>/.gitconfig` on work machines
 
 After apply, run `mise install` to pull down the pinned Node and Python versions.
 

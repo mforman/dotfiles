@@ -7,7 +7,22 @@
       "Packages": [
         { "PackageIdentifier": "wez.wezterm" },
         { "PackageIdentifier": "Git.Git" },
-        { "PackageIdentifier": "twpayne.chezmoi" }
+        { "PackageIdentifier": "twpayne.chezmoi" },
+        { "PackageIdentifier": "Microsoft.PowerShell" },
+        { "PackageIdentifier": "Starship.Starship" },
+        { "PackageIdentifier": "junegunn.fzf" },
+        { "PackageIdentifier": "ajeetdsouza.zoxide" },
+        { "PackageIdentifier": "BurntSushi.ripgrep.MSVC" },
+        { "PackageIdentifier": "sharkdp.fd" },
+        { "PackageIdentifier": "Wilfred.difftastic" },
+        { "PackageIdentifier": "JesseDuffield.lazygit" },
+        { "PackageIdentifier": "Neovim.Neovim" },
+        { "PackageIdentifier": "tree-sitter.tree-sitter-cli" },
+        { "PackageIdentifier": "BrechtSanders.WinLibs.POSIX.UCRT" },
+        { "PackageIdentifier": "jdx.mise" },
+        { "PackageIdentifier": "GitHub.cli" },
+        { "PackageIdentifier": "AgileBits.1Password" },
+        { "PackageIdentifier": "AgileBits.1Password.CLI" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",

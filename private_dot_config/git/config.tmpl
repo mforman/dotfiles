@@ -1,9 +1,7 @@
 [user]
 	email = {{ .email | quote }}
 	name = {{ .name | quote }}
-{{- if ne .chezmoi.os "windows" }}
 	signingkey = {{ .chezmoi.homeDir }}/.ssh/{{ .sshSignKey }}.pub
-{{- end }}
 {{- if .workDir }}
 [includeIf "gitdir:~/{{ .workDir }}/"]
   path = ~/{{ .workDir }}/.gitconfig
@@ -36,6 +34,10 @@
   gpgsign = true
 [core]
   autocrlf = input
+{{- if eq .chezmoi.os "windows" }}
+  # Git's bundled ssh can't reach the Windows/1Password agent pipe
+  sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+{{- end }}
 
 [diff]
   tool = difftastic
@@ -67,12 +69,26 @@
 
 [gpg]
 	format = ssh
+{{- /* Sign through 1Password unless the private key is on disk */ -}}
+{{- if and (eq .chezmoi.os "windows") (not (lstat (printf "%s/.ssh/%s" .chezmoi.homeDir .sshSignKey))) }}
+{{-   $localAppData := env "LOCALAPPDATA" | replace "\\" "/" }}
+{{-   range list "Microsoft/WindowsApps" "1Password/app/8" }}
+{{-     $signer := printf "%s/%s/op-ssh-sign.exe" $localAppData . }}
+{{-     if lstat $signer }}
+[gpg "ssh"]
+	program = {{ $signer | quote }}
+{{-       break }}
+{{-     end }}
+{{-   end }}
+{{- end }}
 {{- if .isWSL }}
 [credential]
 	helper = "/mnt/c/Program\\ Files/Git/mingw64/bin/git-credential-manager.exe"
 {{- end }}
 {{- $gh := lookPath "gh" }}
 {{- if $gh }}
+{{- /* A Windows path has backslashes, which git config rejects */ -}}
+{{-   if eq .chezmoi.os "windows" }}{{ $gh = "gh" }}{{ end }}
 [credential "https://github.com"]
 	helper = 
 	helper = !{{ $gh }} auth git-credential

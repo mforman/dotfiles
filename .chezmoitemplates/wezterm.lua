@@ -3,11 +3,25 @@ local wezterm = require("wezterm")
 local config = {}
 
 if wezterm.target_triple == "x86_64-pc-windows-msvc" then
-  config.default_domain = "WSL:Ubuntu"
+  local pwsh = { "pwsh.exe", "-NoLogo" }
   config.launch_menu = {
-    { label = "New tab - WSL", domain = { DomainName = "WSL:Ubuntu" } },
-    { label = "New tab - PowerShell", domain = { DomainName = "local" }, args = { "powershell.exe" } },
+    { label = "New tab - PowerShell", domain = { DomainName = "local" }, args = pwsh },
   }
+
+  local wsl
+  for _, domain in ipairs(wezterm.default_wsl_domains()) do
+    if domain.name:find("^WSL:Ubuntu") then
+      wsl = domain.name
+      break
+    end
+  end
+
+  if wsl then
+    config.default_domain = wsl
+    table.insert(config.launch_menu, 1, { label = "New tab - WSL", domain = { DomainName = wsl } })
+  else
+    config.default_prog = pwsh
+  end
   config.font_size = 11
 else
   config.font_size = 15
