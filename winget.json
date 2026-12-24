@@ -17,6 +17,8 @@
         { "PackageIdentifier": "Wilfred.difftastic" },
         { "PackageIdentifier": "JesseDuffield.lazygit" },
         { "PackageIdentifier": "Neovim.Neovim" },
+        { "PackageIdentifier": "tree-sitter.tree-sitter-cli" },
+        { "PackageIdentifier": "BrechtSanders.WinLibs.POSIX.UCRT" },
         { "PackageIdentifier": "jdx.mise" },
         { "PackageIdentifier": "GitHub.cli" },
         { "PackageIdentifier": "AgileBits.1Password" },

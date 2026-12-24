@@ -54,7 +54,8 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 - macOS only: `Brewfile`, `run_onchange_brewfile-install.sh.tmpl`, `private_dot_config/karabiner/`
 - Linux only: `run_onchange_install-packages.sh.tmpl`, `.bash_profile`, `.bashrc`
 - Windows only: `winget.json`, `*.ps1.tmpl` scripts (guarded by a template `if`)
-- Windows: excluded from zsh/bash, neovim, Claude Code hooks/statusline; `.sh` scripts must render empty there because chezmoi cannot run them
+- Windows: `XDG_CONFIG_HOME` is set as a user variable by `run_onchange_after_setup-powershell.ps1.tmpl` so nvim reads `~/.config/nvim`
+- Windows: excluded from zsh/bash, Claude Code hooks/statusline; `.sh` scripts must render empty there because chezmoi cannot run them
 
 ### Key Managed Configurations
 

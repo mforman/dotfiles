@@ -2,7 +2,7 @@
 
 The files that turn a fresh machine into a terminal I actually want to look at. Managed with [chezmoi](https://www.chezmoi.io/).
 
-macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bootstraps the full environment on either. Native Windows gets a smaller PowerShell 7 setup; Neovim config and the zsh side stay on macOS and Linux.
+macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bootstraps the full environment on either. Native Windows gets a smaller PowerShell 7 setup with the same Neovim config.
 
 ## 🗺 The tour
 
@@ -45,6 +45,8 @@ Packages come from `winget.json`; expect several admin (UAC) prompts. Open a new
 Commits are signed, so git needs `~/.ssh/<sshSignKey>.pub`. Turn on the SSH agent in 1Password (Settings > Developer) and save the public key there; if the private key is also in `~/.ssh`, git signs with that file instead.
 
 The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it.
+
+Neovim uses the same `~/.config/nvim` as elsewhere, because the setup script sets `XDG_CONFIG_HOME` for your Windows user. `gh` moves its config there too, so it may ask you to log in again. gcc (WinLibs) and the tree-sitter CLI are installed to build syntax parsers.
 
 ## 🪟 WSL bootstrap
 

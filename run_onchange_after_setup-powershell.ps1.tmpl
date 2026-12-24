@@ -1,8 +1,11 @@
 {{ if eq .chezmoi.os "windows" -}}
-# $PROFILE follows Documents, which OneDrive may redirect, so chezmoi can't manage
-# it as a fixed path. Add a loader there instead, keeping anything already in it.
 $ErrorActionPreference = 'Stop'
 
+# Makes nvim (and gh, lazygit) read ~/.config like on macOS/Linux
+[Environment]::SetEnvironmentVariable('XDG_CONFIG_HOME', (Join-Path $HOME '.config'), 'User')
+
+# $PROFILE follows Documents, which OneDrive may redirect, so chezmoi can't manage
+# it as a fixed path. Add a loader there instead, keeping anything already in it.
 $target = $PROFILE.CurrentUserAllHosts
 $loader = 'if (Test-Path "$HOME/.config/powershell/profile.ps1") { . "$HOME/.config/powershell/profile.ps1" }'
 

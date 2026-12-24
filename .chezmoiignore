@@ -36,7 +36,6 @@ winget.json
 .claude/statusline.sh
 .shellenv
 .config/fish
-.config/nvim
 .config/zsh
 .nvm
 .p10*
