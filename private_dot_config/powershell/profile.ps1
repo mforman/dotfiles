@@ -25,6 +25,9 @@ function dotcheck {
 # Everything below needs a real terminal; PSReadLine throws when output is redirected.
 if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return }
 
+# The default is a blue background, unreadable in Catppuccin
+$PSStyle.FileInfo.Directory = $PSStyle.Bold + $PSStyle.Foreground.Blue
+
 Set-PSReadLineOption -EditMode Vi -ViModeIndicator Cursor -HistoryNoDuplicates
 Set-PSReadLineOption -PredictionSource HistoryAndPlugin -PredictionViewStyle InlineView
 Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
