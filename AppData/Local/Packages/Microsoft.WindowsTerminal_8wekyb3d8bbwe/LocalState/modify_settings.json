@@ -1,78 +1,50 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* Terminal rewrites this file itself, so merge into it instead of replacing it. */ -}}
-{{- /* Nord on Windows, Catppuccin in WSL, to tell the two apart */ -}}
-{{- $ours := `[
-  {
-    "name": "Nord",
-    "cursorColor": "#D8DEE9",
-    "selectionBackground": "#4C566A",
-    "background": "#2E3440",
-    "foreground": "#D8DEE9",
-    "black": "#3B4252",
-    "red": "#BF616A",
-    "green": "#A3BE8C",
-    "yellow": "#EBCB8B",
-    "blue": "#81A1C1",
-    "purple": "#B48EAD",
-    "cyan": "#88C0D0",
-    "white": "#E5E9F0",
-    "brightBlack": "#596377",
-    "brightRed": "#BF616A",
-    "brightGreen": "#A3BE8C",
-    "brightYellow": "#EBCB8B",
-    "brightBlue": "#81A1C1",
-    "brightPurple": "#B48EAD",
-    "brightCyan": "#8FBCBB",
-    "brightWhite": "#ECEFF4"
-  },
-  {
-    "name": "Catppuccin Mocha",
-    "cursorColor": "#F5E0DC",
-    "selectionBackground": "#585B70",
-    "background": "#1E1E2E",
-    "foreground": "#CDD6F4",
-    "black": "#45475A",
-    "red": "#F38BA8",
-    "green": "#A6E3A1",
-    "yellow": "#F9E2AF",
-    "blue": "#89B4FA",
-    "purple": "#F5C2E7",
-    "cyan": "#94E2D5",
-    "white": "#BAC2DE",
-    "brightBlack": "#585B70",
-    "brightRed": "#F38BA8",
-    "brightGreen": "#A6E3A1",
-    "brightYellow": "#F9E2AF",
-    "brightBlue": "#89B4FA",
-    "brightPurple": "#F5C2E7",
-    "brightCyan": "#94E2D5",
-    "brightWhite": "#A6ADC8"
-  }
-]` | fromJson -}}
+{{- /* Solarized Dark (built in) on Windows, Catppuccin in WSL, to tell the two apart */ -}}
+{{- $scheme := `{
+  "name": "Catppuccin Mocha",
+  "cursorColor": "#F5E0DC",
+  "selectionBackground": "#585B70",
+  "background": "#1E1E2E",
+  "foreground": "#CDD6F4",
+  "black": "#45475A",
+  "red": "#F38BA8",
+  "green": "#A6E3A1",
+  "yellow": "#F9E2AF",
+  "blue": "#89B4FA",
+  "purple": "#F5C2E7",
+  "cyan": "#94E2D5",
+  "white": "#BAC2DE",
+  "brightBlack": "#585B70",
+  "brightRed": "#F38BA8",
+  "brightGreen": "#A6E3A1",
+  "brightYellow": "#F9E2AF",
+  "brightBlue": "#89B4FA",
+  "brightPurple": "#F5C2E7",
+  "brightCyan": "#94E2D5",
+  "brightWhite": "#A6ADC8"
+}` | fromJson -}}
 {{- $old := .chezmoi.stdin -}}
 {{- $settings := dict -}}
 {{- if trim $old }}{{ $settings = fromJsonc $old }}{{ end -}}
 {{- $before := toJson $settings -}}
 
-{{- /* Replace in place, so the order Terminal saved is kept */ -}}
-{{- $schemes := dig "schemes" list $settings -}}
-{{- range $scheme := $ours -}}
-{{-   $merged := list -}}
-{{-   $found := false -}}
-{{-   range $schemes -}}
-{{-     if eq .name $scheme.name -}}
-{{-       $merged = append $merged $scheme -}}
-{{-       $found = true -}}
-{{-     else -}}
-{{-       $merged = append $merged . -}}
-{{-     end -}}
+{{- $schemes := list -}}
+{{- $found := false -}}
+{{- range (dig "schemes" list $settings) -}}
+{{-   if eq .name $scheme.name -}}
+{{-     $schemes = append $schemes $scheme -}}
+{{-     $found = true -}}
+{{-   else -}}
+{{-     $schemes = append $schemes . -}}
 {{-   end -}}
-{{-   if not $found }}{{ $merged = append $merged $scheme }}{{ end -}}
-{{-   $schemes = $merged -}}
 {{- end -}}
+{{- if not $found }}{{ $schemes = append $schemes $scheme }}{{ end -}}
 {{- $_ := set $settings "schemes" $schemes -}}
 
-{{- $settings = $settings | setValueAtPath "profiles.defaults.colorScheme" "Nord" -}}
+{{- $settings = $settings | setValueAtPath "profiles.defaults.colorScheme" "Solarized Dark" -}}
+{{- /* Solarized's bright black, which pwsh uses for parameters, nearly matches its background */ -}}
+{{- $settings = $settings | setValueAtPath "profiles.defaults.adjustIndistinguishableColors" "indexed" -}}
 {{- $settings = $settings | setValueAtPath "profiles.defaults.font.face" "Hack Nerd Font" -}}
 {{- $settings = $settings | setValueAtPath "profiles.defaults.font.size" 11 -}}
 
@@ -90,7 +62,8 @@
 {{- range (dig "profiles" "list" list $settings) -}}
 {{-   if and (hasPrefix "Ubuntu" (dig "name" "" .)) (not (dig "hidden" false .)) -}}
 {{-     $ubuntu = append $ubuntu .guid -}}
-{{-     $_ := set . "colorScheme" "Catppuccin Mocha" -}}
+{{-     $_ := set . "colorScheme" $scheme.name -}}
+{{-     $_ := set . "adjustIndistinguishableColors" "never" -}}
 {{-   end -}}
 {{- end -}}
 {{- if not $ubuntu -}}
