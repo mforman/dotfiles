@@ -1,0 +1,6 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+
+# Natural mouse wheel scrolling, like macOS (needs Windows 11 24H2+; applies at next sign-in)
+Set-ItemProperty -Path 'HKCU:\Control Panel\Mouse' -Name ReverseMouseWheelDirection -Value 1 -Type DWord
+{{ end -}}
