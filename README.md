@@ -22,7 +22,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 
 † macOS only
 
-Everything wears Catppuccin: Mocha in Ghostty and Windows Terminal, mostly Macchiato elsewhere.
+Everything wears Catppuccin Mocha, except k9s, which uses Macchiato.
 
 ## 🪟 Windows bootstrap (PowerShell, no WSL needed)
 
