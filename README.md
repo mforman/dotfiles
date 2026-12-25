@@ -48,7 +48,7 @@ The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected t
 
 Windows Terminal gets Hack Nerd Font, with Solarized Dark for PowerShell 7 and Catppuccin Mocha for Ubuntu, to tell them apart. Other profiles keep their own colors. Your other Terminal settings are kept. It opens PowerShell 7 until Ubuntu is installed. After opening Terminal once with Ubuntu there, run `chezmoi apply` to make Ubuntu the default and give it its colors. PowerShell 7 also needs that second apply if Terminal hadn't listed it yet.
 
-PowerToys remaps Caps Lock to Escape. Set it once by hand: Keyboard Manager > Remap a key. It only works while PowerToys is running, and in admin windows only if PowerToys runs as administrator.
+PowerToys remaps Caps Lock to Escape. Set it once by hand: Keyboard Manager > Remap a key, with the condition "Always". It only works while PowerToys is running, and in admin windows only if PowerToys runs as administrator.
 
 Neovim uses the same `~/.config/nvim` as elsewhere, because the setup script sets `XDG_CONFIG_HOME` for your Windows user. `gh` moves its config there too, so it may ask you to log in again. gcc (WinLibs) and the tree-sitter CLI are installed to build syntax parsers.
 
