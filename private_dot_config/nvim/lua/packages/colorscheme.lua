@@ -1,18 +1,28 @@
 local gh = require('core.util').gh
 
+-- Matches the Solarized scheme Windows Terminal uses for Windows shells; WSL counts as Linux.
+if vim.fn.has 'win32' == 1 then
+  return {
+    priority = 100,
+    plugins = {
+      { src = gh 'maxmx03/solarized.nvim' },
+    },
+    setup = function()
+      vim.cmd.colorscheme 'solarized'
+    end,
+  }
+end
+
 return {
   priority = 100,
   plugins = {
     { src = gh 'catppuccin/nvim' },
   },
   setup = function()
-    -- Light on native Windows, like Windows Terminal's Windows shells; WSL counts as Linux.
-    -- Opaque there, because Latte's dark text is unreadable if the terminal is dark.
-    local windows = vim.fn.has 'win32' == 1
     require('catppuccin').setup {
-      transparent_background = not windows,
+      transparent_background = true,
     }
-    vim.cmd.colorscheme(windows and 'catppuccin-latte' or 'catppuccin-mocha')
+    vim.cmd.colorscheme 'catppuccin-mocha'
   end,
 }
 

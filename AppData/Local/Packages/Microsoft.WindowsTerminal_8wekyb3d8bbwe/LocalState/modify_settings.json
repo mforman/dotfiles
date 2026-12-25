@@ -1,29 +1,30 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* Terminal rewrites this file itself, so merge into it instead of replacing it. */ -}}
-{{- /* Latte on Windows, Mocha in WSL, to tell the two apart */ -}}
+{{- /* Solarized on Windows, Catppuccin in WSL, to tell the two apart. The built-in Solarized
+       Dark has greys for most bright colors, which pwsh uses for folders, headers and commands. */ -}}
 {{- $ours := `[
   {
-    "name": "Catppuccin Latte",
-    "cursorColor": "#DC8A78",
-    "selectionBackground": "#ACB0BE",
-    "background": "#EFF1F5",
-    "foreground": "#4C4F69",
-    "black": "#5C5F77",
-    "red": "#D20F39",
-    "green": "#40A02B",
-    "yellow": "#DF8E1D",
-    "blue": "#1E66F5",
-    "purple": "#EA76CB",
-    "cyan": "#179299",
-    "white": "#ACB0BE",
-    "brightBlack": "#ACB0BE",
-    "brightRed": "#D20F39",
-    "brightGreen": "#40A02B",
-    "brightYellow": "#DF8E1D",
-    "brightBlue": "#1E66F5",
-    "brightPurple": "#EA76CB",
-    "brightCyan": "#179299",
-    "brightWhite": "#BCC0CC"
+    "name": "Solarized Dark Accents",
+    "cursorColor": "#FFFFFF",
+    "selectionBackground": "#586E75",
+    "background": "#002B36",
+    "foreground": "#A6B7B9",
+    "black": "#073642",
+    "red": "#DC322F",
+    "green": "#859900",
+    "yellow": "#B58900",
+    "blue": "#268BD2",
+    "purple": "#D33682",
+    "cyan": "#2AA198",
+    "white": "#EEE8D5",
+    "brightBlack": "#839496",
+    "brightRed": "#CB4B16",
+    "brightGreen": "#859900",
+    "brightYellow": "#B58900",
+    "brightBlue": "#268BD2",
+    "brightPurple": "#6C71C4",
+    "brightCyan": "#2AA198",
+    "brightWhite": "#FDF6E3"
   },
   {
     "name": "Catppuccin Mocha",
@@ -72,7 +73,8 @@
 {{- end -}}
 {{- $_ := set $settings "schemes" $schemes -}}
 
-{{- $settings = $settings | setValueAtPath "profiles.defaults.colorScheme" "Catppuccin Latte" -}}
+{{- $settings = $settings | setValueAtPath "profiles.defaults.colorScheme" "Solarized Dark Accents" -}}
+{{- $_ := unset $settings.profiles.defaults "adjustIndistinguishableColors" -}}
 {{- $settings = $settings | setValueAtPath "profiles.defaults.font.face" "Hack Nerd Font" -}}
 {{- $settings = $settings | setValueAtPath "profiles.defaults.font.size" 11 -}}
 
