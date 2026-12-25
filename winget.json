@@ -9,6 +9,7 @@
         { "PackageIdentifier": "Git.Git" },
         { "PackageIdentifier": "twpayne.chezmoi" },
         { "PackageIdentifier": "Microsoft.PowerShell" },
+        { "PackageIdentifier": "Microsoft.PowerToys" },
         { "PackageIdentifier": "Starship.Starship" },
         { "PackageIdentifier": "junegunn.fzf" },
         { "PackageIdentifier": "ajeetdsouza.zoxide" },
