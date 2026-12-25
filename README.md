@@ -44,7 +44,7 @@ Packages come from `winget.json`; expect several admin (UAC) prompts. Open a new
 
 Commits are signed, so git needs `~/.ssh/<sshSignKey>.pub`. Turn on the SSH agent in 1Password (Settings > Developer) and save the public key there; if the private key is also in `~/.ssh`, git signs with that file instead.
 
-The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it. Admin shells get a red tab in Windows Terminal.
+The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it. Admin shells get a red tab and a brick red background in Windows Terminal.
 
 Windows Terminal gets Hack Nerd Font, with Solarized Dark for Windows shells and Catppuccin Mocha for Ubuntu, to tell them apart. Your other Terminal settings are kept. It opens PowerShell 7 until Ubuntu is installed. After opening Terminal once with Ubuntu there, run `chezmoi apply` to make Ubuntu the default and give it its colors.
 
