@@ -25,6 +25,11 @@ function dotcheck {
 # Everything below needs a real terminal; PSReadLine throws when output is redirected.
 if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return }
 
+if ($IsWindows -and [Environment]::IsPrivilegedProcess) {
+    # Red tab for admin shells; 264 is Windows Terminal's palette slot for the tab color
+    [Console]::Write("`e]4;264;rgb:dc/32/2f`e\")
+}
+
 # The default is a blue background, unreadable in Catppuccin
 $PSStyle.FileInfo.Directory = $PSStyle.Bold + $PSStyle.Foreground.Blue
 
