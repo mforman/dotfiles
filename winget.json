@@ -22,7 +22,8 @@
         { "PackageIdentifier": "jdx.mise" },
         { "PackageIdentifier": "GitHub.cli" },
         { "PackageIdentifier": "AgileBits.1Password" },
-        { "PackageIdentifier": "AgileBits.1Password.CLI" }
+        { "PackageIdentifier": "AgileBits.1Password.CLI" },
+        { "PackageIdentifier": "Raycast.Raycast" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",
