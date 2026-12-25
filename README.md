@@ -11,7 +11,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 | Shell           | zsh (vi-mode, autosuggestions, fzf, zoxide); bash on Linux only                                    |
 | Shell (Windows) | PowerShell 7 (vi-mode, history predictions, fzf Ctrl+R, zoxide)                                     |
 | Prompt          | [starship](https://starship.rs/)                                                                    |
-| Terminal        | [wezterm](https://wezfurlong.org/wezterm/) (macOS + Windows host for WSL)                          |
+| Terminal        | [wezterm](https://wezfurlong.org/wezterm/) (macOS + Windows host for WSL); Windows Terminal on trial on Windows |
 | Multiplexer     | [herdr](https://github.com/herdrdev/herdr) — installed via mise, Claude Code agent-state hook   |
 | Editor          | Neovim — single-file `init.lua`, native `vim.pack`, built-in LSP/completion (needs Neovim 0.12+)    |
 | VCS             | git with SSH signing and a work/personal email split via `includeIf`                                |
@@ -22,7 +22,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 
 † macOS only
 
-Everything wears Catppuccin Macchiato.
+Everything wears Catppuccin Mocha, except k9s (Macchiato) and native Windows, where PowerShell 7 and Neovim use Solarized Dark.
 
 ## 🪟 Windows bootstrap (PowerShell, no WSL needed)
 
@@ -44,7 +44,9 @@ Packages come from `winget.json`; expect several admin (UAC) prompts. Open a new
 
 Commits are signed, so git needs `~/.ssh/<sshSignKey>.pub`. Turn on the SSH agent in 1Password (Settings > Developer) and save the public key there; if the private key is also in `~/.ssh`, git signs with that file instead.
 
-The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it.
+The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it. Admin shells get a red tab and a brick red background in Windows Terminal.
+
+Windows Terminal gets Hack Nerd Font, with Solarized Dark for PowerShell 7 and Catppuccin Mocha for Ubuntu, to tell them apart. Other profiles keep their own colors. Your other Terminal settings are kept. It opens PowerShell 7 until Ubuntu is installed. After opening Terminal once with Ubuntu there, run `chezmoi apply` to make Ubuntu the default and give it its colors. PowerShell 7 also needs that second apply if Terminal hadn't listed it yet.
 
 Neovim uses the same `~/.config/nvim` as elsewhere, because the setup script sets `XDG_CONFIG_HOME` for your Windows user. `gh` moves its config there too, so it may ask you to log in again. gcc (WinLibs) and the tree-sitter CLI are installed to build syntax parsers.
 

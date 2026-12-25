@@ -30,6 +30,7 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 ### Windows
 - chezmoi can't run bash there: `run_*.sh.tmpl` scripts must render empty on Windows, and bash `modify_` targets must be listed in the Windows block of `.chezmoiignore`. Windows scripts are `*.ps1.tmpl`.
 - `run_onchange_after_setup-powershell.ps1.tmpl` sets `XDG_CONFIG_HOME` as a user variable so nvim reads `~/.config/nvim`.
+- Windows Terminal's `settings.json` (under `AppData/`) is a `chezmoi:modify-template`, which runs without bash. It merges font, colors and default profile into whatever Terminal wrote.
 
 ### Key Managed Configurations
 

@@ -25,6 +25,20 @@ function dotcheck {
 # Everything below needs a real terminal; PSReadLine throws when output is redirected.
 if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return }
 
+if ($IsWindows -and [Environment]::IsPrivilegedProcess) {
+    # Admin shells: red tab (264 is Windows Terminal's palette slot for it), brick background
+    # and lighter text colors, since Solarized's are unreadable on brick.
+    & {
+        $colors = @{
+            1 = 'ff9c8f'; 2 = 'b9cc4a'; 3 = 'ebc04f'; 4 = '8cc8f5'; 5 = 'f7a3c8'; 6 = '7fd6cc'
+            8 = 'c5bdb0'; 9 = 'ffaa80'; 10 = 'b9cc4a'; 11 = 'ebc04f'; 12 = '8cc8f5'; 13 = 'c3c6f5'; 14 = '7fd6cc'
+            264 = 'dc322f'
+        }
+        foreach ($slot in $colors.Keys) { [Console]::Write("`e]4;$slot;#$($colors[$slot])`e\") }
+        [Console]::Write("`e]10;#eee8d5`e\`e]11;#7a2e25`e\")
+    }
+}
+
 # The default is a blue background, unreadable in Catppuccin
 $PSStyle.FileInfo.Directory = $PSStyle.Bold + $PSStyle.Foreground.Blue
 
