@@ -22,7 +22,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 
 † macOS only
 
-Everything wears Catppuccin Mocha, except k9s, which uses Macchiato.
+Everything wears Catppuccin Mocha, except k9s (Macchiato) and Windows shells in Windows Terminal (Nord).
 
 ## 🪟 Windows bootstrap (PowerShell, no WSL needed)
 
@@ -46,7 +46,7 @@ Commits are signed, so git needs `~/.ssh/<sshSignKey>.pub`. Turn on the SSH agen
 
 The profile is `~/.config/powershell/profile.ps1`. Documents may be redirected to OneDrive, so `$PROFILE` only gets a line that loads it.
 
-Windows Terminal gets Hack Nerd Font and Catppuccin Mocha. PowerShell 7 gets a navy background to tell it from Ubuntu. Your other Terminal settings are kept. It opens PowerShell 7 until Ubuntu is installed. After opening Terminal once with Ubuntu there, run `chezmoi apply` to make Ubuntu the default.
+Windows Terminal gets Hack Nerd Font, with Nord for Windows shells and Catppuccin Mocha for Ubuntu, to tell them apart. Your other Terminal settings are kept. It opens PowerShell 7 until Ubuntu is installed. After opening Terminal once with Ubuntu there, run `chezmoi apply` to make Ubuntu the default and give it its colors.
 
 Neovim uses the same `~/.config/nvim` as elsewhere, because the setup script sets `XDG_CONFIG_HOME` for your Windows user. `gh` moves its config there too, so it may ask you to log in again. gcc (WinLibs) and the tree-sitter CLI are installed to build syntax parsers.
 
