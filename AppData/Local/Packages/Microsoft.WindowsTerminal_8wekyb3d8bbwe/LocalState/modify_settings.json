@@ -1,27 +1,27 @@
 {{- /* chezmoi:modify-template */ -}}
 {{- /* Terminal rewrites this file itself, so merge into it instead of replacing it. */ -}}
 {{- $scheme := `{
-  "name": "Catppuccin Macchiato",
-  "cursorColor": "#F4DBD6",
-  "selectionBackground": "#5B6078",
-  "background": "#24273A",
-  "foreground": "#CAD3F5",
-  "black": "#494D64",
-  "red": "#ED8796",
-  "green": "#A6DA95",
-  "yellow": "#EED49F",
-  "blue": "#8AADF4",
-  "purple": "#F5BDE6",
-  "cyan": "#8BD5CA",
-  "white": "#B8C0E0",
-  "brightBlack": "#5B6078",
-  "brightRed": "#ED8796",
-  "brightGreen": "#A6DA95",
-  "brightYellow": "#EED49F",
-  "brightBlue": "#8AADF4",
-  "brightPurple": "#F5BDE6",
-  "brightCyan": "#8BD5CA",
-  "brightWhite": "#A5ADCB"
+  "name": "Catppuccin Mocha",
+  "cursorColor": "#F5E0DC",
+  "selectionBackground": "#585B70",
+  "background": "#1E1E2E",
+  "foreground": "#CDD6F4",
+  "black": "#45475A",
+  "red": "#F38BA8",
+  "green": "#A6E3A1",
+  "yellow": "#F9E2AF",
+  "blue": "#89B4FA",
+  "purple": "#F5C2E7",
+  "cyan": "#94E2D5",
+  "white": "#BAC2DE",
+  "brightBlack": "#585B70",
+  "brightRed": "#F38BA8",
+  "brightGreen": "#A6E3A1",
+  "brightYellow": "#F9E2AF",
+  "brightBlue": "#89B4FA",
+  "brightPurple": "#F5C2E7",
+  "brightCyan": "#94E2D5",
+  "brightWhite": "#A6ADC8"
 }` | fromJson -}}
 {{- $old := .chezmoi.stdin -}}
 {{- $settings := dict -}}
