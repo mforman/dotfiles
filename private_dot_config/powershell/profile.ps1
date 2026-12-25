@@ -31,6 +31,18 @@ $PSStyle.FileInfo.Directory = $PSStyle.Bold + $PSStyle.Foreground.Blue
 Set-PSReadLineOption -EditMode Vi -ViModeIndicator Cursor -HistoryNoDuplicates
 Set-PSReadLineOption -PredictionSource HistoryAndPlugin -PredictionViewStyle InlineView
 Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+if ($IsWindows) {
+    # The defaults use white, greys and yellow, too faint on Catppuccin Latte's light background
+    Set-PSReadLineOption -Colors @{
+        Command          = $PSStyle.Foreground.Blue
+        Parameter        = $PSStyle.Foreground.Cyan
+        Operator         = "`e[39m" # default text
+        Number           = "`e[39m" # default text
+        Type             = "`e[39m" # default text
+        Member           = "`e[39m" # default text
+        InlinePrediction = $PSStyle.Foreground.FromRgb(0x8C8FA1)
+    }
+}
 
 if (Get-Command fzf -ErrorAction Ignore) {
     foreach ($mode in 'Insert', 'Command') {
