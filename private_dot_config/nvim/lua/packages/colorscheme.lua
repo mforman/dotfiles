@@ -1,6 +1,6 @@
 local gh = require('core.util').gh
 
--- Matches the Solarized scheme Windows Terminal uses for Windows shells; WSL counts as Linux.
+-- Matches the Solarized scheme Windows Terminal uses for PowerShell 7; WSL counts as Linux.
 if vim.fn.has 'win32' == 1 then
   return {
     priority = 100,
