@@ -22,7 +22,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 
 † macOS only
 
-Everything wears Catppuccin Mocha, except k9s (Macchiato) and Windows shells in Windows Terminal (Solarized Dark).
+Everything wears Catppuccin Mocha, except k9s (Macchiato) and native Windows, where Windows Terminal's Windows shells and Neovim use Solarized Dark.
 
 ## 🪟 Windows bootstrap (PowerShell, no WSL needed)
 

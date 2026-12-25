@@ -84,6 +84,17 @@ return {
       mantle = '#181825',
       crust = '#11111b',
     }
+    if vim.g.colors_name == 'solarized' then
+      local solarized = require('solarized.palette').solarized
+      colors = {
+        red = solarized.red,
+        yellow = solarized.yellow,
+        green = solarized.green,
+        teal = solarized.cyan,
+        blue = solarized.blue,
+        surface0 = solarized.base01,
+      }
+    end
 
     local function separator()
       return {

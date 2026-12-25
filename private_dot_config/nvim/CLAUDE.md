@@ -12,8 +12,8 @@ A modular Neovim configuration using the native `vim.pack` plugin manager (not l
 - **Package loader**: `lua/packages/init.lua` scans the directory at runtime. Adding a new plugin group = drop a new `packages/foo.lua` file returning `{ plugins = {...}, setup = fn }`. Use `priority` (integer, higher = earlier) to control setup order; `colorscheme` is `100`, `deps` is `90`, everything else defaults to `0`.
 - **LSP**: All LSP server configs live in the `servers` table in `lua/packages/lsp.lua`. Servers are registered via `vim.lsp.config[name]` and lazily enabled by `FileType` autocmds. Mason handles installation. Built-in `vim.lsp.completion.enable()` instead of nvim-cmp.
 - **Formatting**: Conform.nvim with format-on-save (`lua/packages/formatting.lua`). Lua uses stylua (2-space indent). JS/TS uses prettierd/prettier.
-- **Colorscheme**: Catppuccin Mocha with transparent background (`lua/packages/colorscheme.lua`).
-- **Statusline**: Heavily customized lualine with hardcoded Catppuccin Mocha hex colors and transparent background (`lua/packages/ui.lua`).
+- **Colorscheme**: Catppuccin Mocha with transparent background; solarized.nvim on native Windows (`lua/packages/colorscheme.lua`).
+- **Statusline**: Heavily customized lualine with hardcoded Catppuccin Mocha hex colors (Solarized's palette on native Windows) and transparent background (`lua/packages/ui.lua`).
 - **Python**: Uses pyenv virtualenv named `neovim` for `python3_host_prog` (set in `lua/core/options.lua`).
 - **Custom filetypes**: Helm and docker-compose detection in `lua/core/filetypes.lua`.
 - **TypeScript/JavaScript**: Uses vtsls LSP server (in `servers` table in `lsp.lua`).
