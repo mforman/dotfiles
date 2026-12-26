@@ -35,7 +35,7 @@ vim.opt.foldlevelstart = 99
 vim.opt.completeopt = 'menu,menuone,noselect,popup'
 
 local psqlrc_nvim = vim.fn.expand '~/.psqlrc_nvim'
-if vim.fn.filereadable(psqlrc_nvim) then
+if vim.fn.filereadable(psqlrc_nvim) == 1 then
   vim.env.PSQLRC = psqlrc_nvim
 end
 
