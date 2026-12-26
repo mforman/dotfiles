@@ -8,6 +8,7 @@ return {
   setup = function()
     if vim.fn.isdirectory(vim.fn.expand '~/obsidian') == 1 then
       require('obsidian').setup {
+        legacy_commands = false,
         ui = { enable = false },
         workspaces = vim
           .iter(vim.fs.dir(vim.fn.expand '~/obsidian'))

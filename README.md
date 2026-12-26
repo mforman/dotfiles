@@ -13,7 +13,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 | Prompt          | [starship](https://starship.rs/)                                                                    |
 | Terminal        | [wezterm](https://wezfurlong.org/wezterm/) (macOS + Windows host for WSL); Windows Terminal on trial on Windows |
 | Multiplexer     | [herdr](https://github.com/herdrdev/herdr) — installed via mise, Claude Code agent-state hook   |
-| Editor          | Neovim — single-file `init.lua`, native `vim.pack`, built-in LSP/completion (needs Neovim 0.12+)    |
+| Editor          | Neovim — single-file `init.lua`, native `vim.pack`, built-in LSP/completion (needs Neovim 0.13+)    |
 | VCS             | git with SSH signing and a work/personal email split via `includeIf`                                |
 | Runtimes        | [mise](https://mise.jdx.dev/) — manages Node and Python (replaces nvm + pyenv)                     |
 | Packages        | Homebrew on macOS †, apt on Linux, winget on Windows                                                |

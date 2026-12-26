@@ -16,7 +16,7 @@ return {
       callback = function(ev)
         vim.bo[ev.buf].omnifunc = 'vim_dadbod_completion#omni'
         vim.api.nvim_create_autocmd('TextChangedI', {
-          buffer = ev.buf,
+          buf = ev.buf,
           callback = function()
             if vim.fn.pumvisible() == 1 then
               return

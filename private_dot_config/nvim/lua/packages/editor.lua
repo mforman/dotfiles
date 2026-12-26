@@ -5,7 +5,7 @@ return {
     { src = gh 'tpope/vim-sleuth' },
     { src = gh 'tpope/vim-obsession' },
     { src = gh 'folke/todo-comments.nvim' },
-    { src = gh 'echasnovski/mini.nvim' },
+    { src = gh 'nvim-mini/mini.nvim' },
     { src = gh 'windwp/nvim-autopairs' },
   },
   setup = function()

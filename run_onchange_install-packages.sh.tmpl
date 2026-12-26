@@ -51,15 +51,6 @@ fi
 which starship &> /dev/null || curl -sS https://starship.rs/install.sh | sh
 which mise &> /dev/null || curl https://mise.run | sh
 
-# Neovim (latest stable from GitHub releases)
-NVIM_VERSION=$(curl -s "https://api.github.com/repos/neovim/neovim/releases/latest" | grep -Po '"tag_name": "\K[^"]*')
-tmp=$(mktemp -d)
-curl -Lo "$tmp/nvim.tar.gz" "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz"
-sudo rm -rf /opt/nvim
-sudo tar -xf "$tmp/nvim.tar.gz" -C /opt
-sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
-rm -rf "$tmp"
-
 LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
 tmp=$(mktemp -d)
 curl -Lo "$tmp/lazygit.tar.gz" "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"

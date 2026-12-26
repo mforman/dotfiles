@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-A modular Neovim configuration using the native `vim.pack` plugin manager (not lazy.nvim). Targets Neovim 0.12+ (uses `vim.pack.add`, `vim.lsp.config`, `vim.lsp.enable`, and built-in completion via `vim.lsp.completion.enable`).
+A modular Neovim configuration using the native `vim.pack` plugin manager (not lazy.nvim). Targets Neovim 0.13+ (uses `vim.pack.add`, `vim.lsp.config`, `vim.lsp.enable`, and built-in completion via `vim.lsp.completion.enable`).
 
 ## Key Design Decisions
 
