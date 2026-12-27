@@ -2,8 +2,26 @@ theme = Catppuccin Mocha
 
 font-family = JuliaMono
 font-family = Hack Nerd Font
+font-size = 15
+
+macos-option-as-alt = left
 
 confirm-close-surface = false
+
+# Linux-style keys
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+f=start_search
+keybind = ctrl+shift+p=toggle_command_palette
+keybind = ctrl+shift+n=new_window
+keybind = ctrl+==increase_font_size:1
+keybind = ctrl++=increase_font_size:1
+keybind = ctrl+-=decrease_font_size:1
+keybind = ctrl+0=reset_font_size
+
+# macOS default sends esc:b / esc:f, which hides alt+left/right from herdr
+keybind = alt+arrow_left=unbind
+keybind = alt+arrow_right=unbind
 
 # herdr owns tabs and splits; free these keys for herdr and nvim
 keybind = ctrl+tab=unbind
