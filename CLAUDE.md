@@ -43,7 +43,8 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 | `private_dot_config/powershell/profile.ps1` | `~/.config/powershell/profile.ps1` | PowerShell 7 profile; native path on macOS/Linux, loaded from `$PROFILE` on Windows (Documents may be in OneDrive) |
 | `private_dot_config/git/config.tmpl` | `~/.config/git/config` | SSH signing, conditional include for work dir, difftastic difftool |
 | `private_dot_config/nvim/` | `~/.config/nvim/` | Modular `init.lua` → `lua/core/` (options, keymaps, autocmds) + `lua/packages/` (one file per feature), native `vim.pack` (Neovim 0.13+), built-in LSP/completion. Has its own `CLAUDE.md`. |
-| `private_dot_config/herdr/config.toml` | `~/.config/herdr/config.toml` | herdr multiplexer (installed via mise); rest of `~/.config/herdr/` is ignored |
+| `private_dot_config/herdr/config.toml.tmpl` | `~/.config/herdr/config.toml` | herdr multiplexer (installed via mise); theme name comes from `theme`'s state; rest of `~/.config/herdr/` is ignored |
+| `dot_local/bin/executable_theme` | `~/.local/bin/theme` | Theme switcher for Ghostty, herdr, nvim, fish and k9s; holds the theme table and writes the choice to `~/.local/state/theme/`, which is not managed by chezmoi. k9s reads `skins/current.yaml`, which chezmoi only creates (Mocha) and `theme` overwrites |
 | `private_dot_config/zsh/encrypted_executable_expana-db.sh.age` | `~/.config/zsh/expana-db.sh` | Work-only Azure Postgres helper (source to define `expana-db`); age-encrypted, key in 1Password (`op://Expana/chezmoi-age`) |
 | `run_once_before_decrypt-age-key.sh.tmpl` | _(script)_ | Fetches age key from 1Password on first apply; work machines only |
 

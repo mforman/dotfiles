@@ -38,6 +38,7 @@ winget.json
 .config/docker/config.json
 .shellenv
 .config/fish
+.local/bin/theme
 .config/zsh
 .nvm
 .p10*

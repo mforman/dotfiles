@@ -50,5 +50,6 @@ command = "worktrunk.merge"
 description = "Worktree: merge into the target branch"
 
 [theme]
-name = "catppuccin"
+{{- $theme := joinPath .chezmoi.homeDir ".local/state/theme/herdr" }}
+name = "{{ if stat $theme }}{{ include $theme | trim }}{{ else }}catppuccin{{ end }}"
 auto_switch = false

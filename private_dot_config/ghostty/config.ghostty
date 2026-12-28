@@ -1,4 +1,6 @@
 theme = Catppuccin Mocha
+# Written by ~/.local/bin/theme; overrides the line above
+config-file = ?~/.local/state/theme/ghostty
 
 font-family = JuliaMono
 font-family = Hack Nerd Font
@@ -7,6 +9,7 @@ font-size = 15
 macos-option-as-alt = left
 
 confirm-close-surface = false
+scrollbar = never
 
 # Linux-style keys
 keybind = ctrl+shift+c=copy_to_clipboard

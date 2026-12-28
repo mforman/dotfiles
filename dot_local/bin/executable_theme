@@ -1,0 +1,53 @@
+#!/bin/bash
+set -euo pipefail
+
+# name             | dark variant     | light variant    | Ghostty          | herdr            | k9s
+themes='
+catppuccin-mocha   | catppuccin-mocha | catppuccin-latte | Catppuccin Mocha | catppuccin       | catppuccin-mocha-transparent
+catppuccin-latte   | catppuccin-mocha | catppuccin-latte | Catppuccin Latte | catppuccin-latte | catppuccin-latte-transparent
+rose-pine          | rose-pine        | rose-pine-dawn   | Rose Pine        | rose-pine        | rose-pine
+rose-pine-dawn     | rose-pine        | rose-pine-dawn   | Rose Pine Dawn   | rose-pine-dawn   | rose-pine-dawn
+nord               | nord             |                  | Nord             | nord             | nord
+'
+names=$(awk 'NF { print $1 }' <<<"$themes")
+
+field() {
+  awk -F' *[|] *' -v name="$1" -v n="$2" '$1 == name { print $n }' <<<"$themes"
+}
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
+current=catppuccin-mocha
+[[ -r $state/current ]] && current=$(<"$state/current")
+
+case ${1-} in
+  '') name=$(fzf --height=~40% --prompt="theme ($current) > " <<<"$names") || exit 0 ;;
+  --dark) name=$(field "$current" 2) ;;
+  --light)
+    name=$(field "$current" 3)
+    [[ -n $name ]] || { echo "theme: $current has no light variant" >&2; exit 1; } ;;
+  *) name=$1 ;;
+esac
+
+if ! grep -qxF -- "$name" <<<"$names"; then
+  echo "usage: theme [--light | --dark | <name>]" >&2
+  echo "$names" >&2
+  exit 1
+fi
+
+mkdir -p "$state"
+echo "theme = $(field "$name" 4)" > "$state/ghostty"
+field "$name" 5 > "$state/herdr"
+echo "$name" > "$state/current.tmp"
+mv "$state/current.tmp" "$state/current"
+
+skins="${XDG_CONFIG_HOME:-$HOME/.config}/k9s/skins"
+cp "$skins/$(field "$name" 6).yaml" "$skins/current.tmp"
+mv "$skins/current.tmp" "$skins/current.yaml"
+
+# -a: macOS pkill skips its own ancestors, and Ghostty is usually one
+[[ $OSTYPE == darwin* ]] && pkill -USR2 -a -x ghostty || true
+
+if command -v herdr >/dev/null; then
+  chezmoi apply ~/.config/herdr/config.toml
+  herdr server reload-config >/dev/null 2>&1 || true
+fi
