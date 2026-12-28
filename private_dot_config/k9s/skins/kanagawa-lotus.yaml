@@ -1,0 +1,114 @@
+# -----------------------------------------------------------------------------
+# Kanagawa Lotus Skin
+# -----------------------------------------------------------------------------
+
+# Styles...
+foreground: &foreground "#545464"
+background: &background "#f2ecbc"
+black: &black "#f2ecbc"
+blue: &blue "#4d699b"
+green: &green "#6f894e"
+grey: &grey "#716e61"
+orange: &orange "#cc6d00"
+purple: &purple "#624c83"
+red: &red "#c84053"
+yellow: &yellow "#77713f"
+yellow_bright: &yellow_bright "#de9800"
+
+# Skin...
+k9s:
+  body:
+    fgColor: *foreground
+    bgColor: default
+    logoColor: *green
+  prompt:
+    fgColor: *foreground
+    bgColor: default
+    suggestColor: *orange
+  info:
+    fgColor: *grey
+    sectionColor: *green
+  help:
+    fgColor: *foreground
+    bgColor: default
+    keyColor: *yellow
+    numKeyColor: *blue
+    sectionColor: *purple
+  dialog:
+    fgColor: *orange
+    bgColor: default
+    buttonFgColor: *foreground
+    buttonBgColor: *green
+    buttonFocusFgColor: *black
+    buttonFocusBgColor: *blue
+    labelFgColor: *orange
+    fieldFgColor: *blue
+  frame:
+    border:
+      fgColor: *green
+      focusColor: *green
+    menu:
+      fgColor: *grey
+      keyColor: *yellow
+      numKeyColor: *yellow
+    crumbs:
+      fgColor: *black
+      bgColor: *green
+      activeColor: *yellow
+    status:
+      newColor: *blue
+      modifyColor: *green
+      addColor: *grey
+      pendingColor: *orange
+      errorColor: *red
+      highlightColor: *yellow
+      killColor: *purple
+      completedColor: *grey
+    title:
+      fgColor: *blue
+      bgColor: default
+      highlightColor: *purple
+      counterColor: *foreground
+      filterColor: *blue
+  views:
+    charts:
+      bgColor: default
+      defaultDialColors:
+        - *green
+        - *red
+      defaultChartColors:
+        - *green
+        - *red
+    table:
+      fgColor: *yellow
+      bgColor: default
+      cursorFgColor: *black
+      cursorBgColor: *blue
+      markColor: *yellow_bright
+      header:
+        fgColor: *grey
+        bgColor: default
+        sorterColor: *orange
+    xray:
+      fgColor: *blue
+      bgColor: default
+      cursorColor: *foreground
+      graphicColor: *yellow_bright
+      showIcons: false
+    yaml:
+      keyColor: *red
+      colonColor: *grey
+      valueColor: *grey
+    logs:
+      fgColor: *grey
+      bgColor: default
+      indicator:
+        fgColor: *blue
+        bgColor: default
+        toggleOnColor: *red
+        toggleOffColor: *grey
+    help:
+      fgColor: *grey
+      bgColor: default
+      indicator:
+        fgColor: *blue

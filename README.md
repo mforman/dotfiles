@@ -22,7 +22,7 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 
 † macOS only
 
-Everything wears Catppuccin Mocha by default, except native Windows, where PowerShell 7 and Neovim use Solarized Dark. `theme` switches Ghostty, herdr, Neovim, fish and k9s between Catppuccin, Rosé Pine and Nord: `theme` for a picker, `theme nord` by name, `theme --light` / `theme --dark` to flip variants.
+Everything wears Catppuccin Mocha by default, except native Windows, where PowerShell 7 and Neovim use Solarized Dark. `theme` switches Ghostty, herdr, Neovim, fish and k9s between Catppuccin, Rosé Pine, Gruvbox, Tokyo Night, Kanagawa and Nord: `theme` for a picker, `theme nord` by name, `theme --light` / `theme --dark` to flip variants.
 
 ## 🪟 Windows bootstrap (PowerShell, no WSL needed)
 

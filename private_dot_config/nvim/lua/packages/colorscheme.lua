@@ -15,20 +15,20 @@ end
 
 -- Written by ~/.local/bin/theme
 local state = vim.fs.dirname(vim.fn.stdpath 'state') .. '/theme'
-local light = { ['catppuccin-latte'] = true, ['rose-pine-dawn'] = true }
 local current
 
 local function sync()
-  local ok, lines = pcall(vim.fn.readfile, state .. '/current')
-  local name = ok and lines[1] or 'catppuccin-mocha'
-  if name == current then
+  local ok, lines = pcall(vim.fn.readfile, state .. '/nvim')
+  local theme = ok and lines[1] or 'catppuccin-mocha dark'
+  if theme == current then
     return
   end
-  current = name
+  current = theme
+  local scheme, background = unpack(vim.split(theme, ' '))
   -- Otherwise setting 'background' reloads the old colorscheme first
   vim.g.colors_name = nil
-  vim.o.background = light[name] and 'light' or 'dark'
-  vim.cmd.colorscheme(name == 'rose-pine' and 'rose-pine-main' or name)
+  vim.o.background = background
+  vim.cmd.colorscheme(scheme)
 end
 
 return {
@@ -36,11 +36,17 @@ return {
   plugins = {
     { src = gh 'catppuccin/nvim' },
     { src = gh 'rose-pine/neovim', name = 'rose-pine' },
+    { src = gh 'ellisonleao/gruvbox.nvim' },
+    { src = gh 'folke/tokyonight.nvim' },
+    { src = gh 'rebelot/kanagawa.nvim' },
     { src = gh 'gbprod/nord.nvim' },
   },
   setup = function()
-    require('catppuccin').setup { transparent_background = true }
+    require('catppuccin').setup { transparent_background = true, term_colors = true }
     require('rose-pine').setup { styles = { transparency = true } }
+    require('gruvbox').setup { transparent_mode = true }
+    require('tokyonight').setup { transparent = true }
+    require('kanagawa').setup { transparent = true }
     require('nord').setup { transparent = true }
     sync()
 

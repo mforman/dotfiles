@@ -20,22 +20,11 @@ status is-interactive; or return
 set -g fish_greeting
 
 function __theme_sync --on-event fish_prompt
-    set -l name catppuccin-mocha
-    test -r $XDG_STATE_HOME/theme/current; and read name <$XDG_STATE_HOME/theme/current
-    test "$name" = "$__theme_current"; and return
-    set -g __theme_current $name
-    switch $name
-        case catppuccin-mocha
-            fish_config theme choose catppuccin-mocha --color-theme=dark
-        case catppuccin-latte
-            fish_config theme choose catppuccin-mocha --color-theme=light
-        case rose-pine
-            fish_config theme choose rose-pine --color-theme=dark
-        case rose-pine-dawn
-            fish_config theme choose rose-pine --color-theme=light
-        case nord
-            fish_config theme choose nord
-    end
+    set -l theme catppuccin-mocha --color-theme=dark
+    test -r $XDG_STATE_HOME/theme/fish; and read -a theme <$XDG_STATE_HOME/theme/fish
+    test "$theme" = "$__theme_current"; and return
+    set -g __theme_current $theme
+    fish_config theme choose $theme
 end
 
 set -g fish_key_bindings fish_hybrid_key_bindings

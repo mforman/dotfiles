@@ -1,25 +1,18 @@
 local gh = require('core.util').gh
 
 local function palette()
-  local name = vim.g.colors_name or ''
-  if name == 'solarized' then
+  if vim.g.colors_name == 'solarized' then
     local c = require('solarized.palette').solarized
     return { red = c.red, yellow = c.yellow, green = c.green, teal = c.cyan, blue = c.blue, surface0 = c.base01 }
-  elseif name == 'rose-pine' then
-    local c = require 'rose-pine.palette'
-    return { red = c.love, yellow = c.gold, green = c.pine, teal = c.rose, blue = c.foam, surface0 = c.highlight_med }
-  elseif name == 'nord' then
-    local c = require('nord.colors').palette
-    return {
-      red = c.aurora.red,
-      yellow = c.aurora.yellow,
-      green = c.aurora.green,
-      teal = c.frost.ice,
-      blue = c.frost.artic_water,
-      surface0 = c.polar_night.brighter,
-    }
   end
-  return require('catppuccin.palettes').get_palette()
+  return {
+    red = vim.g.terminal_color_1,
+    green = vim.g.terminal_color_2,
+    yellow = vim.g.terminal_color_3,
+    blue = vim.g.terminal_color_4,
+    teal = vim.g.terminal_color_6,
+    surface0 = vim.g.terminal_color_8,
+  }
 end
 
 local function statusline()

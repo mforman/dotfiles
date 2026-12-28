@@ -1,13 +1,19 @@
 #!/bin/bash
 set -euo pipefail
 
-# name             | dark variant     | light variant    | Ghostty          | herdr            | k9s
+# name             | dark variant     | light variant    | Ghostty          | herdr            | nvim             | fish             | k9s
 themes='
-catppuccin-mocha   | catppuccin-mocha | catppuccin-latte | Catppuccin Mocha | catppuccin       | catppuccin-mocha-transparent
-catppuccin-latte   | catppuccin-mocha | catppuccin-latte | Catppuccin Latte | catppuccin-latte | catppuccin-latte-transparent
-rose-pine          | rose-pine        | rose-pine-dawn   | Rose Pine        | rose-pine        | rose-pine
-rose-pine-dawn     | rose-pine        | rose-pine-dawn   | Rose Pine Dawn   | rose-pine-dawn   | rose-pine-dawn
-nord               | nord             |                  | Nord             | nord             | nord
+catppuccin-mocha   | catppuccin-mocha | catppuccin-latte | Catppuccin Mocha | catppuccin       | catppuccin-mocha | catppuccin-mocha | catppuccin-mocha-transparent
+catppuccin-latte   | catppuccin-mocha | catppuccin-latte | Catppuccin Latte | catppuccin-latte | catppuccin-latte | catppuccin-mocha | catppuccin-latte-transparent
+rose-pine          | rose-pine        | rose-pine-dawn   | Rose Pine        | rose-pine        | rose-pine-main   | rose-pine        | rose-pine
+rose-pine-dawn     | rose-pine        | rose-pine-dawn   | Rose Pine Dawn   | rose-pine-dawn   | rose-pine-dawn   | rose-pine        | rose-pine-dawn
+gruvbox-dark       | gruvbox-dark     | gruvbox-light    | Gruvbox Dark     | gruvbox          | gruvbox          | gruvbox          | gruvbox-dark
+gruvbox-light      | gruvbox-dark     | gruvbox-light    | Gruvbox Light    | gruvbox-light    | gruvbox          | gruvbox          | gruvbox-light
+tokyo-night        | tokyo-night      | tokyo-night-day  | TokyoNight Night | tokyo-night      | tokyonight-night | tokyo-night      | tokyo-night
+tokyo-night-day    | tokyo-night      | tokyo-night-day  | TokyoNight Day   | tokyo-night-day  | tokyonight-day   | tokyo-night      | tokyo-night-day
+kanagawa-wave      | kanagawa-wave    | kanagawa-lotus   | Kanagawa Wave    | kanagawa         | kanagawa-wave    | kanagawa         | kanagawa-wave
+kanagawa-lotus     | kanagawa-wave    | kanagawa-lotus   | Kanagawa Lotus   | kanagawa-lotus   | kanagawa-lotus   | kanagawa         | kanagawa-lotus
+nord               | nord             |                  | Nord             | nord             | nord             | nord             | nord
 '
 names=$(awk 'NF { print $1 }' <<<"$themes")
 
@@ -20,7 +26,10 @@ current=catppuccin-mocha
 [[ -r $state/current ]] && current=$(<"$state/current")
 
 case ${1-} in
-  '') name=$(fzf --height=~40% --prompt="theme ($current) > " <<<"$names") || exit 0 ;;
+  '')
+    row=$(grep -nxF -- "$current" <<<"$names" | cut -d: -f1)
+    name=$(fzf --height=~50% --prompt='theme > ' --header="Current: $current" \
+      --sync --bind="load:pos(${row:-1})" <<<"$names") || exit 0 ;;
   --dark) name=$(field "$current" 2) ;;
   --light)
     name=$(field "$current" 3)
@@ -34,15 +43,27 @@ if ! grep -qxF -- "$name" <<<"$names"; then
   exit 1
 fi
 
-mkdir -p "$state"
-echo "theme = $(field "$name" 4)" > "$state/ghostty"
-field "$name" 5 > "$state/herdr"
-echo "$name" > "$state/current.tmp"
-mv "$state/current.tmp" "$state/current"
+light=$(field "$name" 3)
+mode=dark
+[[ $name == "$light" ]] && mode=light
+# fish rejects --color-theme for a theme with only one variant
+fish=$(field "$name" 7)
+[[ -n $light ]] && fish+=" --color-theme=$mode"
 
-skins="${XDG_CONFIG_HOME:-$HOME/.config}/k9s/skins"
-cp "$skins/$(field "$name" 6).yaml" "$skins/current.tmp"
-mv "$skins/current.tmp" "$skins/current.yaml"
+# Renamed into place, so watchers never read a half-written file
+put() {
+  mkdir -p "${1%/*}"
+  cat > "$1.tmp"
+  mv "$1.tmp" "$1"
+}
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+echo "$name" | put "$state/current"
+echo "theme = $(field "$name" 4)" | put "$state/ghostty"
+field "$name" 5 | put "$state/herdr"
+echo "$(field "$name" 6) $mode" | put "$state/nvim"
+echo "$fish" | put "$state/fish"
+put "$config/k9s/skins/current.yaml" < "$config/k9s/skins/$(field "$name" 8).yaml"
 
 # -a: macOS pkill skips its own ancestors, and Ghostty is usually one
 [[ $OSTYPE == darwin* ]] && pkill -USR2 -a -x ghostty || true
