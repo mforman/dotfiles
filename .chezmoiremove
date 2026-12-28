@@ -10,3 +10,4 @@
 .config/tmux
 .claude/claude-status.sh
 .claude/hooks/claude-hook.sh
+.config/wezterm/wezterm.lua

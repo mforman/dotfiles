@@ -6,3 +6,12 @@
     clone.args = ["--depth", "1"]
     pull.args = ["--ff-only"]
 {{ end -}}
+{{ if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") -}}
+# No Intel bottle, and building the formula needs llvm and rust from source
+[".local/bin/fish"]
+    type = "archive-file"
+    url = "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0.app.zip"
+    path = "fish-4.10.0.app/Contents/Resources/base/usr/local/bin/fish"
+    executable = true
+    checksum.sha256 = "4d57140838d1f05701c67bce1282c8dde1fc7d1f6ba5693e9dfe8ac14229ceb1"
+{{ end -}}

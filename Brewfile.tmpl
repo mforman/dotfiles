@@ -9,6 +9,9 @@ brew "docker"
 brew "docker-buildx"
 brew "docker-compose"
 brew "fd"
+{{- if eq .chezmoi.arch "arm64" }}
+brew "fish"
+{{- end }}
 brew "fzf"
 brew "htop"
 brew "lazydocker"
@@ -39,7 +42,6 @@ cask "obsidian"
 cask "postman"
 cask "raycast"
 cask "slack"
-cask "wezterm"
 cask "zoom"
 
 # ── Personal only ─────────────────────────────────────────────────────────────

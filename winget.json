@@ -5,7 +5,6 @@
   "Sources": [
     {
       "Packages": [
-        { "PackageIdentifier": "wez.wezterm" },
         { "PackageIdentifier": "Git.Git" },
         { "PackageIdentifier": "twpayne.chezmoi" },
         { "PackageIdentifier": "Microsoft.PowerShell" },

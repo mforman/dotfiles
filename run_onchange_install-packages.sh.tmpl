@@ -21,6 +21,7 @@ function install {
 
 # Basics
 install zsh
+install fish
 install fzf
 install zoxide
 install ripgrep rg
@@ -41,11 +42,6 @@ if grep -qi microsoft /proc/version 2>/dev/null && ! command -v wslview >/dev/nu
 exec powershell.exe -NoProfile -Command "Start-Process '$1'"
 EOF
   chmod +x "$HOME/.local/bin/wslview"
-fi
-
-# Make zsh the login shell
-if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
-  sudo chsh -s "$(command -v zsh)" "$USER"
 fi
 
 which starship &> /dev/null || curl -sS https://starship.rs/install.sh | sh

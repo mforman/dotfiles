@@ -1,0 +1,83 @@
+# Skipped when inherited from zsh, so az-adm's overrides and PATH order survive
+if not set -q DOCKER_CONFIG; and test -r ~/.shellenv
+    for b in /opt/homebrew/bin/brew /usr/local/bin/brew
+        if test -x $b
+            $b shellenv fish | source
+            break
+        end
+    end
+    for kv in (bash -c '. ~/.shellenv; env -0' | string split0)
+        set -l parts (string split -m 1 = -- $kv)
+        contains -- $parts[1] _ PWD OLDPWD SHLVL; or set -gx $parts[1] $parts[2]
+    end
+end
+
+set -gx PNPM_HOME $XDG_DATA_HOME/pnpm
+fish_add_path -gP $PNPM_HOME/bin
+
+status is-interactive; or return
+
+set -g fish_greeting
+fish_config theme choose catppuccin-mocha
+set -g fish_key_bindings fish_hybrid_key_bindings
+
+abbr -a la 'ls -A'
+abbr -a ll 'ls -ltAh'
+abbr -a g git
+abbr -a vi nvim
+abbr -a vim nvim
+abbr -a vimdiff 'nvim -d'
+abbr -a cm chezmoi
+abbr -a bup 'brew update && brew upgrade'
+abbr -a glg 'git log --all --graph --decorate'
+abbr -a da 'direnv allow'
+abbr -a dcd 'docker compose down'
+abbr -a dcu 'docker compose up -d'
+abbr -a tf terraform
+
+function multicd
+    echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
+end
+abbr -a dotdot --regex '^\.\.+$' --function multicd
+
+function wget
+    command wget --hsts-file="$XDG_DATA_HOME/wget-hsts" $argv
+end
+
+function shx --description "Run POSIX shell commands from fish"
+    bash -c "$argv"
+end
+
+function az-adm
+    set -gx AZURE_CONFIG_DIR $XDG_DATA_HOME/azure-admin
+    set -gx KUBECONFIG $XDG_CONFIG_HOME/kube/admin.yaml
+    set -gx ENTRA_PIM_ACCOUNT {{ .adminEmail | quote }}
+end
+
+function dotcheck
+    set -l drift (chezmoi diff | string collect)
+    if test -n "$drift"
+        echo "🔀 Drift:"
+        echo $drift
+    else
+        echo "✅ No drift"
+    end
+
+    echo
+    echo "📁 Unmanaged ~/.config dirs:"
+    comm -23 \
+        (path basename ~/.config/*/ | sort | psub) \
+        (chezmoi managed --include=dirs 2>/dev/null | string replace -rf '^\.config/([^/]+).*' '$1' | sort -u | psub)
+end
+
+if not set -q SSH_AUTH_SOCK
+    ssh-agent -c | source >/dev/null
+    ssh-add ~/.ssh/{{ .sshSignKey }} 2>/dev/null
+end
+
+type -q fzf; and fzf --fish | source
+type -q direnv; and direnv hook fish | source
+type -q mise; and mise activate fish | source
+type -q zoxide; and zoxide init fish | source
+type -q starship; and starship init fish | source
+type -q wt; and command wt config shell init fish | source

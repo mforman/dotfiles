@@ -37,8 +37,9 @@ All configs follow the XDG Base Directory spec. `~/.zshenv` sets the XDG vars (`
 | Source path | Destination | Notes |
 |---|---|---|
 | `dot_shellenv.tmpl` | `~/.shellenv` | Exports-only env file (PATH + XDG redirects: `AZURE_CONFIG_DIR`, `DOCKER_CONFIG`, `CARGO_HOME`, `NPM_CONFIG_CACHE`, etc.). Safe in non-interactive shells. Sourced by `~/.zshenv` (zsh) and `~/.bashrc`/`~/.bash_profile` (bash on Linux). **No `tput`, subshells, or anything requiring a TTY** — those belong in `.zshrc`. |
-| `private_dot_config/zsh/dot_zshrc.tmpl` | `~/.config/zsh/.zshrc` | Primary shell; vi-mode, fzf, zoxide, mise activation; inline functions (`cls`, `dotcheck`, `cm_add_vim`, `cm_add_nvim`) |
+| `private_dot_config/zsh/dot_zshrc.tmpl` | `~/.config/zsh/.zshrc` | Fallback shell; vi-mode, fzf, zoxide, mise activation; inline functions (`dotcheck`, `az-adm`) |
 | `private_dot_config/zsh/dot_zsh_aliases` | `~/.config/zsh/.zsh_aliases` | Global aliases (`alias -g`) — intentional; keeps history portable |
+| `private_dot_config/private_fish/config.fish.tmpl` | `~/.config/fish/config.fish` | Login shell, set by `run_onchange_after_set-login-shell.sh.tmpl`; imports `~/.shellenv` through bash. Intel Macs get the binary from `.chezmoiexternal.toml.tmpl`, since Homebrew has no Intel bottle |
 | `private_dot_config/powershell/profile.ps1` | `~/.config/powershell/profile.ps1` | PowerShell 7 profile; native path on macOS/Linux, loaded from `$PROFILE` on Windows (Documents may be in OneDrive) |
 | `private_dot_config/git/config.tmpl` | `~/.config/git/config` | SSH signing, conditional include for work dir, difftastic difftool |
 | `private_dot_config/nvim/` | `~/.config/nvim/` | Modular `init.lua` → `lua/core/` (options, keymaps, autocmds) + `lua/packages/` (one file per feature), native `vim.pack` (Neovim 0.13+), built-in LSP/completion. Has its own `CLAUDE.md`. |

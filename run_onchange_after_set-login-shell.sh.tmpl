@@ -1,0 +1,22 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/bin/bash
+set -euo pipefail
+
+{{ if eq .chezmoi.os "linux" -}}
+fish=$(command -v fish)
+current=$(getent passwd "$USER" | cut -d: -f7)
+{{ else -}}
+{{ if eq .chezmoi.arch "arm64" -}}
+fish=/opt/homebrew/bin/fish
+{{ else -}}
+fish="$HOME/.local/bin/fish"
+{{ end -}}
+current=$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')
+{{ end -}}
+
+"$fish" -c true
+[ "$current" = "$fish" ] && exit 0
+echo "Making $fish the login shell (needs sudo)"
+grep -qxF "$fish" /etc/shells || echo "$fish" | sudo tee -a /etc/shells >/dev/null
+sudo chsh -s "$fish" "$USER"
+{{ end -}}

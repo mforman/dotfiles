@@ -1,5 +1,8 @@
 onboarding = false
 
+[terminal]
+default_shell = "fish"
+
 [keys]
 prefix = "ctrl+a"
 focus_pane_left = "alt+left"

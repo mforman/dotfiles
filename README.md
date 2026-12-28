@@ -8,10 +8,10 @@ macOS and Linux/WSL are both first-class targets — a single `chezmoi apply` bo
 
 | Area            | Tool                                                                                                |
 | --------------- | --------------------------------------------------------------------------------------------------- |
-| Shell           | zsh (vi-mode, autosuggestions, fzf, zoxide); bash on Linux only                                    |
+| Shell           | fish as login shell (vi-mode, fzf, zoxide); zsh kept as a fallback; bash on Linux only             |
 | Shell (Windows) | PowerShell 7 (vi-mode, history predictions, fzf Ctrl+R, zoxide)                                     |
 | Prompt          | [starship](https://starship.rs/)                                                                    |
-| Terminal        | [wezterm](https://wezfurlong.org/wezterm/) (macOS + Windows host for WSL); Windows Terminal on trial on Windows |
+| Terminal        | [Ghostty](https://ghostty.org/) on macOS; Windows Terminal on Windows (PowerShell and WSL) |
 | Multiplexer     | [herdr](https://github.com/herdrdev/herdr) — installed via mise, Claude Code agent-state hook   |
 | Editor          | Neovim — single-file `init.lua`, native `vim.pack`, built-in LSP/completion (needs Neovim 0.13+)    |
 | VCS             | git with SSH signing and a work/personal email split via `includeIf`                                |
@@ -65,7 +65,7 @@ Neovim uses the same `~/.config/nvim` as elsewhere, because the setup script set
    ```
    Keep 1Password desktop open and unlocked during the chezmoi apply.
 
-Install [WezTerm for Windows](https://wezfurlong.org/wezterm/installation.html) — it's the terminal used on this setup. Then install WSL (`wsl --install` in PowerShell, reboot), open WezTerm (it'll land in WSL), and continue:
+Install WSL (`wsl --install` in PowerShell, reboot), open Ubuntu in Windows Terminal, and continue:
 
 ---
 
@@ -90,9 +90,9 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply mform
 
 chezmoi will prompt for `name`, `email`, `isPersonal`, `workEmail`, `workDir`, and `sshSignKey` on first run.
 
-The Linux package script bootstraps the full environment: zsh (set as login shell), starship, mise + pinned Node/Python runtimes, Neovim, lazygit, lazydocker, Docker Engine, postgresql-client, ripgrep, and PowerShell. WSL additionally gets a `wslview` shim (opens URLs in the Windows browser) and wires up the Windows Git Credential Manager.
+The Linux package script bootstraps the full environment: fish (set as login shell), zsh, starship, mise + pinned Node/Python runtimes, Neovim, lazygit, lazydocker, Docker Engine, postgresql-client, ripgrep, and PowerShell. WSL additionally gets a `wslview` shim (opens URLs in the Windows browser) and wires up the Windows Git Credential Manager.
 
-Open a fresh shell (`exec zsh`) after the first apply — `~/.zshenv` sources `~/.shellenv`, which puts `~/.local/bin` (and therefore `chezmoi`) on the PATH.
+Open a new terminal after the first apply (or `exec fish`) — `config.fish` loads `~/.shellenv`, which puts `~/.local/bin` (and therefore `chezmoi`) on the PATH.
 
 ### Wiping and starting over
 
@@ -129,6 +129,7 @@ First apply is the slow one. It also runs:
 - `run_onchange_install-packages.sh.tmpl` — apt install + mise install (Linux)
 - `run_onchange_after_install-packages.ps1.tmpl` — winget + mise install (Windows)
 - `run_onchange_after_setup-powershell.ps1.tmpl` — hooks the profile into `$PROFILE` (Windows)
+- `run_onchange_after_set-login-shell.sh.tmpl` — makes fish the login shell, needs sudo (macOS, Linux)
 - `run_onchange_install-work-gitconfig.sh.tmpl` (`.ps1` on Windows) — writes `~/<workDir>/.gitconfig` on work machines
 
 After apply, run `mise install` to pull down the pinned Node and Python versions.
@@ -203,6 +204,7 @@ OS gating lives in `.chezmoiignore`.
 │   ├── zsh/                               zsh config (ZDOTDIR = ~/.config/zsh)
 │   │   ├── dot_zshrc.tmpl
 │   │   └── dot_zsh_aliases
+│   ├── private_fish/                      fish config (same env, abbreviations for the zsh aliases)
 │   ├── git/                               git config (XDG location)
 │   │   ├── config.tmpl
 │   │   └── ignore
@@ -210,7 +212,7 @@ OS gating lives in `.chezmoiignore`.
 │   │   └── config.toml
 │   ├── nvim/                              Neovim (has its own CLAUDE.md)
 │   ├── herdr/                             herdr config (only config.toml is managed)
-│   ├── wezterm/
+│   ├── ghostty/
 │   ├── docker/                            DOCKER_CONFIG points here
 │   ├── psql/                              PSQLRC points here
 │   ├── readline/                          INPUTRC points here
