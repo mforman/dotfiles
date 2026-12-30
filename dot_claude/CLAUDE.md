@@ -1,9 +1,9 @@
 # Global Claude Instructions
 
 ## Communication
-- Be terse. One sentence per update while working.
+- Be terse. Progress updates say only what changed or what you found.
 - No trailing summaries of what was just done — the diff speaks for itself.
-- For exploratory questions, give a recommendation and the main tradeoff in 2-3 sentences. Don't implement until confirmed.
+- For exploratory questions, give a short recommendation and the main tradeoff. Don't implement until confirmed.
 - Anything sent under my name (Slack, email, Teams, PR/Jira comments, announcements): load the `mike-voice` skill before drafting.
 
 ## Code
@@ -16,7 +16,7 @@
 - Prefer editing existing files over creating new ones.
 - Show diffs or previews before destructive changes. Ask before deleting files, force-pushing, or modifying shared state.
 - Tag git state before large refactors.
-- Run `chezmoi diff` before `chezmoi apply` when working in this repo.
+- Run `chezmoi diff` before `chezmoi apply` when working in the chezmoi source (`~/.local/share/chezmoi`).
 
 ## Environment
 - macOS, fish (zsh as fallback), neovim, ghostty + herdr.
