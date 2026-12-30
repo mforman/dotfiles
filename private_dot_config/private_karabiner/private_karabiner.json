@@ -194,7 +194,7 @@
                                     "key_code": "delete_or_backspace",
                                     "modifiers": {
                                         "mandatory": [
-                                            "left_command"
+                                            "right_command"
                                         ]
                                     }
                                 },
@@ -224,7 +224,7 @@
                                     "key_code": "delete_forward",
                                     "modifiers": {
                                         "mandatory": [
-                                            "left_command"
+                                            "right_command"
                                         ]
                                     }
                                 },
